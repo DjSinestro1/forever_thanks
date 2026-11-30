@@ -1,5 +1,5 @@
 local addonName = ...
-local VERSION = "0.1.0.23"
+local VERSION = "0.1.0.24"
 local LOAD_SETTLE_SECONDS, AURA_QUIET_SECONDS, MAX_APPLICATION_AGE = 5, 1, 5
 local DEFAULT_DELAY = 5
 local MIN_COOLDOWN, MAX_COOLDOWN = 10, 3600
@@ -125,7 +125,8 @@ end
 local function ShouldSkip(guid)
     if not db.enabled then return true end
     if not db.groups and IsInGroup() then return true end
-    if db.channel == "WHISPER" and db.skipGroupWhispers and IsGroupCaster(guid) then
+    -- Keep the legacy saved key while excluding group casters in every mode.
+    if db.skipGroupWhispers and IsGroupCaster(guid) then
         return true
     end
     return false
@@ -756,10 +757,10 @@ SlashCmdList.FOREVERTHANKS = function(input)
     elseif cmd == "groups" and (rest == "on" or rest == "off") then
         db.groups = rest == "on"; Baseline()
         Say("Thanks while grouped: " .. (db.groups and "on" or "off"))
-    elseif cmd == "groupwhisper" and (rest == "on" or rest == "off") then
+    elseif (cmd == "groupthanks" or cmd == "groupwhisper") and (rest == "on" or rest == "off") then
         db.skipGroupWhispers = rest == "off"
         CancelPending()
-        Say("Group whispers: " .. (db.skipGroupWhispers and "off" or "on"))
+        Say("Group thanks (all modes): " .. (db.skipGroupWhispers and "off" or "on"))
     elseif cmd == "emotes" and (rest == "random" or rest == "thank") then
         db.emoteStyle = rest == "random" and "RANDOM" or "THANK"
         CancelPending()
@@ -832,7 +833,7 @@ SlashCmdList.FOREVERTHANKS = function(input)
     else
         Say("/ft on | off | status | preview | debug | gui")
         Say("/ft mode whisper | emote (default: whisper)")
-        Say("/ft groups on|off ; /ft groupwhisper on|off ; /ft cooldown 60 ; /ft delay 5")
+        Say("/ft groups on|off ; /ft groupthanks on|off ; /ft cooldown 60 ; /ft delay 5")
         Say("/ft emotes thank|random ; /ft ignore add|remove|list|clear <name or ID>")
         Say("/ft minimap on|off")
         Say("/ft messagescope global|character ; /ft message <text>|random")
@@ -870,7 +871,7 @@ end
 local function OptionsCheck(parent, text, x, y, handler)
     local check = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
     check:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
-    check:SetScript("OnClick", handler)
+    check:SetScript("OnClick", function(button) handler(button or this) end)
     local label = parent:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     label:SetPoint("LEFT", check, "RIGHT", 4, 0)
     label:SetText(text)
@@ -1092,7 +1093,7 @@ local function CreateOptions()
         Baseline()
         RefreshOptions()
     end)
-    f.groupWhisper = OptionsCheck(f, "Do not whisper party/raid buff casters", 20, -156, function(button)
+    f.groupWhisper = OptionsCheck(f, "Do not thank party/raid buff casters", 20, -156, function(button)
         db.skipGroupWhispers = button:GetChecked() and true or false
         CancelPending()
         RefreshOptions()

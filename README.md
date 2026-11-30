@@ -16,12 +16,19 @@ Friendly automatic thank-you whispers and targeted built-in emotes, plus custom 
 - Supports fixed `THANK` emotes or random positive emotes such as Salute, Bow, Wave, Cheer, and Applaud.
 - Random animated emotes wait for you to stop moving or falling, for up to 10 extra seconds after the configured delay. Default THANK, custom text, and whispers do not use this movement wait.
 - Replies to different players are spaced three seconds apart rather than dropping the second reply. Waiting replies expire if they become too old.
-- Can suppress whispers when the buff came from a party or raid member while still allowing emotes.
+- Can exclude party/raid buff casters from all thank-you modes while still thanking players outside your group.
 - Includes an ignored-buff list using spell names or spell IDs, useful for buffs such as Campfire.
 - Ignores self-buffs, NPC buffs, permanent or unknown-duration effects, short effects such as Renew, and existing buffs restored during login, reloads, portals, or zone/instance transfers.
 - Attempts both whisper and emote replies during combat, while still skipping safely when the client hides aura or caster information or blocks the action.
 - Includes a saved option to hide the minimap button.
 - Settings persist across reloads and logouts.
+
+## Party and raid filters
+
+- **Allow thank-yous while grouped** unchecked: send no thank-yous while in a party or raid, including to outsiders.
+- **Do not thank party/raid buff casters** checked: exclude members of your own party/raid in every reply mode. Leave **Allow thank-yous while grouped** checked to continue thanking outsiders.
+
+The second checkbox now covers emotes as well as whispers (and Say on OctoWoW). Existing saved checkbox selections are preserved. `/ft groupthanks off` excludes group casters; `on` includes them. The older `groupwhisper` command remains a compatibility alias and now controls this same all-mode filter.
 
 ## Install
 
@@ -107,7 +114,7 @@ To return to automatic built-in emotes, clear the custom emote text and click **
 | `/ft delay 5` | Set the reply delay from 0 to 60 seconds |
 | `/ft cooldown 60` | Set the per-player cooldown from 10 to 3600 seconds; default 60 |
 | `/ft groups on` / `/ft groups off` | Allow or suppress all thanks while grouped |
-| `/ft groupwhisper on` / `/ft groupwhisper off` | Allow or suppress whispers to party/raid buff casters |
+| `/ft groupthanks on` / `/ft groupthanks off` | Allow or suppress all thanks to party/raid buff casters |
 | `/ft emotes thank` / `/ft emotes random` | Choose fixed THANK or random positive emotes |
 | `/ft messagescope global` / `/ft messagescope character` | Choose the shared or character-specific custom whisper |
 | `/ft message Thank you {name} for the %s!` | Set a custom whisper; `{name}` becomes the caster's name and `%s` becomes the buff name |

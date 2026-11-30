@@ -67,6 +67,16 @@ return function(addon)
         env[openName](true); eq(f:IsShown(), true)
         env[openName](); eq(f:IsShown(), true)
         eq(db.delay, 5); eq(db.cooldown, 60)
+        local foundGroupLabel = false
+        for _, widget in ipairs(widgets) do
+            if widget.text == "Do not thank party/raid buff casters" then foundGroupLabel = true end
+        end
+        assert(foundGroupLabel)
+        f.groupWhisper:SetChecked(true); f.groupWhisper:Fire("OnClick")
+        eq(db.skipGroupWhispers, true)
+        local groupReloaded, groupOpen = harness(db, legacy)
+        eq(groupOpen().groupWhisper:GetChecked(), true)
+        f.groupWhisper:SetChecked(false); f.groupWhisper:Fire("OnClick")
         -- Typing 10 must save without Enter and survive closing and reloading.
         f.cooldown:SetText("1"); eq(db.cooldown, 60)
         f.cooldown:SetText("10"); eq(db.cooldown, 10)

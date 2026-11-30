@@ -672,9 +672,10 @@ test("custom text mode respects disabling, scope changes, filters, and same-cast
     local h = active({channel = "EMOTE", emoteText = "thanks {name}!", skipGroupWhispers = true})
     h.party = "Player-BuffFriend"
     h:add(1, 300); h:add(2, 3600, "Player-Self"); h:change(); h:advance(1); eq(#h.sent, 0)
-    h:add(3, 3600); h:change(); h:advance(1); eq(#h.sent, 0); h:prepare(); h:enter()
+    h:add(3, 3600); h:change(); h:advance(1); eq(#h.sent, 0); eq(h.prompt, nil)
+    h:add(4, 3600, "Player-Outsider"); h:change(); h:advance(1); h:prepare(); h:enter()
     eq(#h.sent, 1); eq(h.sent[1].channel, "EMOTE")
-    h:add(4, 3600); h:change(); h:advance(10); eq(#h.sent, 1)
+    h:add(5, 3600, "Player-Outsider"); h:change(); h:advance(10); eq(#h.sent, 1)
 end)
 
 test("old custom mode migrates into Emote while keeping saved roleplay text", function()
@@ -894,6 +895,49 @@ for _, mode in ipairs({"EMOTE", "WHISPER"}) do
         end
     end)
 end
+
+test("party/raid caster exclusion covers whispers, built-in emotes and custom drafts for every checkbox combination", function()
+    for _, reply in ipairs({"WHISPER", "EMOTE", "CUSTOM"}) do
+        for _, roster in ipairs({"party", "raid"}) do
+            for _, allow in ipairs({false, true}) do
+                for _, exclude in ipairs({false, true}) do
+                    for _, member in ipairs({false, true}) do
+                        local h = active({channel = reply == "CUSTOM" and "EMOTE" or reply,
+                            emoteText = reply == "CUSTOM" and "thanks {name}!" or nil,
+                            groups = allow, skipGroupWhispers = exclude})
+                        h.grouped = true; h[roster] = "Player-BuffFriend"
+                        h:add(1, 3600, member and "Player-BuffFriend" or "Player-Outsider")
+                        h:change(); h:advance(1)
+                        local actual = #h.sent + #h.emotes + (h.prompt and h.prompt.shown and 1 or 0)
+                        local expected = allow and (not exclude or not member) and 1 or 0
+                        eq(actual, expected)
+                    end
+                end
+            end
+        end
+    end
+end)
+test("emote membership is rechecked if its caster joins the party during reply delay", function()
+    local h = active({channel = "EMOTE", skipGroupWhispers = true})
+    h:add(1, 3600); h:change(); h.party = "Player-BuffFriend"; h.grouped = true
+    h:advance(1); eq(#h.emotes, 0); eq(#h.sent, 0)
+end)
+test("custom draft cannot be prepared after its caster joins the raid", function()
+    local h = active({channel = "EMOTE", emoteText = "thanks {name}!", skipGroupWhispers = true})
+    h:add(1, 3600); h:change(); h:advance(1); assert(h.prompt.shown)
+    h.raid = "Player-BuffFriend"; h.grouped = true; h:prepare()
+    eq(h.draft, nil); eq(h.prompt.shown, false); eq(#h.sent, 0)
+end)
+test("groupthanks command and old groupwhisper alias share the all-mode exclusion", function()
+    for _, command in ipairs({"groupthanks", "groupwhisper"}) do
+        local h = active({channel = "EMOTE"}); h.party = "Player-BuffFriend"; h.grouped = true
+        h:cmd(command .. " off"); h:add(1, 3600); h:change(); h:advance(1)
+        eq(#h.emotes, 0)
+        h:cmd(command .. " on"); h:add(2, 3600); h:change(); h:advance(1)
+        eq(#h.emotes, 1)
+    end
+end)
+
 for _, item in ipairs(tests) do
     item[2](); passed = passed + 1; print("PASS " .. item[1])
 end

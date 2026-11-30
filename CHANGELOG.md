@@ -1,3 +1,10 @@
+# 0.1.0.24
+
+- Fixes the party/raid caster exclusion applying only to whispers. It now blocks every thank-you mode for your group members, including built-in emotes and custom-emote prompts; OctoWoW also excludes group casters from Say and automatic custom emotes.
+- Renames the checkbox to Do not thank party/raid buff casters so its effect is clear.
+- Preserves existing saved checkbox selections and continues allowing replies to outsiders when Allow thank-yous while grouped is enabled.
+- Adds `/ft groupthanks on|off`; keeps `groupwhisper` as an alias for the same setting.
+
 # 0.1.0.23
 
 - Clicking the minimap icon now toggles the options window: click once to open, again to close.
