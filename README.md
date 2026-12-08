@@ -62,6 +62,8 @@ You can also click the blue Thank You heart button on the minimap's outer edge (
 
 Click the minimap icon once to open options and again to close them, including when the icon is inside Leatrix Plus's button bag. `/ft gui` always opens options.
 
+[See the Forever Thanks heart in a grouped minimap tray](https://djsinestro1.github.io/forever_thanks/#install).
+
 Uncheck **Show minimap button** to hide the button. This choice is saved across reloads and logouts. You can always reopen settings with `/ft gui` and show it again.
 
 **Square minimaps and icon bags:** when Leatrix Plus or another addon provides the shared LibDBIcon/LibDataBroker libraries, Forever Thanks registers a standard icon so Leatrix's minimap button bag can collect it and control its placement. Your existing button position and visibility are preserved. Without those libraries, the standalone button follows round or square minimap edges and adjusts when the map is resized. No separate library download is required.
