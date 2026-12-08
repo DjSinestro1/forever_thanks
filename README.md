@@ -1,7 +1,21 @@
-# forever_thanks
+# Forever Thanks
 
-Friendly automatic thank-you whispers and targeted built-in emotes, plus custom emote drafts for
-**World of Warcraft: Forever 1.60.1**, by Sinestro.
+Forever Thanks is a WoW Forever addon by Sinestro that automatically thanks players who buff you. When another player gives you a new or refreshed helpful buff lasting **more than five minutes**, the default reply is a private whisper to the caster. You can switch to a built-in Thank emote without changing your target. The release supports **World of Warcraft: Forever 1.60.1**.
+
+**[Install from CurseForge](https://www.curseforge.com/wow/addons/forever-thanks)** · [Player guide](https://djsinestro1.github.io/forever_thanks/) · [Download the packaged GitHub release](https://github.com/DjSinestro1/forever_thanks/releases/latest)
+
+The Forever-only project passed **17,000 downloads** on CurseForge by December 8, 2026. The project page shows the current total under **Details → Downloads**. [See the CurseForge project](https://www.curseforge.com/wow/addons/forever-thanks)
+
+## Choose how to thank the caster
+
+| If you want to… | In game |
+| --- | --- |
+| Whisper automatically when someone buffs you | Leave Whisper mode enabled. Open `/ft gui` → **Edit replies** to add your own lines, or keep the 28 included replies. |
+| Automatically emote to the player | Choose **Emote**, leave **Custom emote** blank, and save. Choose a fixed Thank or random positive emotes. |
+| Write a custom emote | Save your text in Emote mode. When prompted, click **Prepare emote**, then press **Enter** to send it. |
+| Thank strangers while playing in a group | Enable **Allow thank-yous while grouped** and select **Do not thank party/raid buff casters**. |
+
+The default delay is five seconds, with a 60-second cooldown for the same caster. Try `/ft preview` for a local example, or `/ft status` to see why a reply was skipped.
 
 ## Features
 
@@ -28,7 +42,7 @@ Friendly automatic thank-you whispers and targeted built-in emotes, plus custom 
 - **Allow thank-yous while grouped** unchecked: send no thank-yous while in a party or raid, including to outsiders.
 - **Do not thank party/raid buff casters** checked: exclude members of your own party/raid in every reply mode. Leave **Allow thank-yous while grouped** checked to continue thanking outsiders.
 
-The second checkbox now covers emotes as well as whispers (and Say on OctoWoW). Existing saved checkbox selections are preserved. `/ft groupthanks off` excludes group casters; `on` includes them. The older `groupwhisper` command remains a compatibility alias and now controls this same all-mode filter.
+The second checkbox covers both whispers and emotes. `/ft groupthanks off` excludes group casters and `/ft groupthanks on` includes them. The older `groupwhisper` command controls the same filter.
 
 ## Install
 

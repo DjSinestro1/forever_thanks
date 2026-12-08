@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forever Thanks | Automatic buff thanks for WoW Forever</title>
+  <meta name="description" content="Forever Thanks automatically thanks players for buffs lasting more than five minutes in WoW Forever. Choose a private whisper or a built-in emote directed at the caster.">
+  <meta name="theme-color" content="#10182c">
+  <link rel="canonical" href="https://djsinestro1.github.io/forever_thanks/">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Forever Thanks | Automatic buff thanks for WoW Forever">
+  <meta property="og:description" content="Give the player who buffed you a private thank-you whisper or a built-in emote. See which buffs qualify and choose how your character responds.">
+  <meta property="og:url" content="https://djsinestro1.github.io/forever_thanks/">
+  <meta property="og:image" content="https://djsinestro1.github.io/forever_thanks/icon.png">
+  <meta property="og:image:alt" content="The Forever Thanks addon icon, a golden heart around the words Thank You">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://djsinestro1.github.io/forever_thanks/#addon",
+    "name": "Forever Thanks",
+    "alternateName": "forever_thanks",
+    "author": { "@type": "Person", "name": "Sinestro" },
+    "url": "https://djsinestro1.github.io/forever_thanks/",
+    "image": "https://djsinestro1.github.io/forever_thanks/icon.png",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "World of Warcraft: Forever addon",
+    "softwareRequirements": {
+      "@type": "VideoGame",
+      "name": "World of Warcraft: Forever",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/forever/"
+    },
+    "description": "A WoW Forever addon that automatically thanks the player who gives you a buff lasting more than five minutes, using a private whisper or a built-in emote.",
+    "featureList": [
+      "Automatic private thank-you whispers",
+      "Automatic built-in emotes directed at the buff caster",
+      "Shared and character-specific whisper reply lists",
+      "Custom text emote drafts for manual sending"
+    ],
+    "installUrl": "https://www.curseforge.com/wow/addons/forever-thanks",
+    "sameAs": [
+      "https://www.curseforge.com/wow/addons/forever-thanks",
+      "https://github.com/DjSinestro1/forever_thanks"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap navigation">
+      <a class="wordmark" href="#main"><img src="icon.png" alt="" width="32" height="32">Forever Thanks</a>
+      <nav aria-label="Player guide"><a href="#install">Install</a><a href="#replies">Reply settings</a><a href="#help">Help</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">World of Warcraft: Forever · Addon by Sinestro</p>
+          <h1 id="name">Forever Thanks</h1>
+          <p class="lead">Automatically thank the player who buffs you in WoW Forever. Send a private whisper or a built-in emote when their buff lasts more than five minutes, even if you never selected the caster.</p>
+          <a class="button" href="https://www.curseforge.com/wow/addons/forever-thanks">Download on CurseForge</a>
+          <p class="proof">Over 17,000 downloads by December 8, 2026. <a href="https://www.curseforge.com/wow/addons/forever-thanks">View the CurseForge count</a></p>
+        </div>
+        <figure class="example">
+          <figcaption>Example custom whisper</figcaption>
+          <img class="heart" src="icon.png" width="150" height="150" alt="">
+          <blockquote>“Cheers, Rowan! Appreciate the Arcane Intellect.”</blockquote>
+          <p>Reply text <code>Cheers, {name}! Appreciate the %s.</code></p>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap guide">
+      <section id="install" class="chapter">
+        <h2>Install and try it</h2>
+        <div>
+          <p>Choose the <strong>WoW Forever</strong> game profile in CurseForge and install Forever Thanks. The listed release supports Forever 1.60.1. Restart the game and enable the addon on the character selection screen.</p>
+          <p>For a manual install, extract the release ZIP inside <code>_forever_/Interface/AddOns/</code>. Check that <code>forever_thanks/forever_thanks.toc</code> sits directly inside that directory.</p>
+          <p>In game, click the heart on the minimap or type <code>/ft gui</code>. Whispers are enabled by default. Type <code>/ft preview</code> to see a local sample without messaging anyone.</p>
+        </div>
+      </section>
+      <section id="replies" class="chapter">
+        <h2>Choose how to say thanks</h2>
+        <div>
+          <h3>Whisper in your own words</h3>
+          <p>Keep the 28 built-in replies, save a single <strong>Custom whisper</strong>, or choose <strong>Edit replies</strong> and enter your own list, one message per line. Use <code>{name}</code> for the player and <code>%s</code> for the buff. Check <strong>Use character-specific reply text</strong> if your alts have different voices.</p>
+          <h3>Thank someone with an emote</h3>
+          <p>Select <strong>Emote</strong>, leave <strong>Custom emote</strong> blank and save. Your character automatically directs the built-in Thank emote at the caster. Choose random animated emotes to mix in a bow, salute or wave.</p>
+          <p>For a custom text emote, save your wording in that field. On the next qualifying buff, click <strong>Prepare emote</strong>, review the draft, then press <kbd>Enter</kbd> to send it.</p>
+        </div>
+      </section>
+      <section id="help" class="chapter">
+        <h2>When does it reply?</h2>
+        <div>
+          <p>A new or refreshed helpful buff from another player qualifies when its reported duration is <strong>longer than five minutes</strong>. A three-minute Battle Shout and a buff lasting exactly five minutes both fall below the requirement. Your existing buffs at login or after a portal are skipped.</p>
+          <p>The default delay is five seconds, with a 60-second cooldown for the same player. You can adjust both in settings, apply group filters or exclude individual buffs by name or spell ID.</p>
+          <p>If a reply is missing, run <code>/ft status</code> to inspect the last decision. The game can hide buff or caster information and restrict chat actions, including in combat. If two thank-yous appear, check for a second addon with automatic replies enabled.</p>
+          <a href="https://github.com/DjSinestro1/forever_thanks#readme">Read the full command guide on GitHub</a>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>How popular is Forever Thanks?</h2>
+        <div><p>On December 8, 2026, Forever Thanks was the most downloaded Forever-only project in CurseForge’s results for “thank” with the Forever filter selected. The catalog showed 17.9K downloads. The project ahead of it supports five game versions and reports one combined total.</p>
+        <a href="https://www.curseforge.com/wow/search?class=addons&amp;gameVersionTypeId=88568&amp;search=thank&amp;page=1&amp;pageSize=50&amp;sortBy=total+downloads">See the CurseForge results sorted by total downloads</a></div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Forever Thanks by Sinestro</p>
+      <div><a href="https://www.curseforge.com/wow/addons/forever-thanks">CurseForge</a><a href="https://github.com/DjSinestro1/forever_thanks">Source code</a></div>
+    </div>
+  </footer>
+</body>
+</html>
